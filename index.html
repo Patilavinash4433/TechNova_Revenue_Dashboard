@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <title>TechNova Revenue Dashboard - Analytics & Insights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d3561 0%, #5a6fa5 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            border-top: 4px solid #667eea;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.25);
+        }
+
+        .chart-card h2 {
+            color: #2d3561;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .chart-card canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>💼 TechNova Revenue Dashboard</h1>
+        <p>Real-time Financial Analytics & Performance Insights</p>
+    </header>
+
+    <div class="container">
+        <div class="chart-grid">
+
+            <div class="chart-card">
+                <h2>📈 Revenue Trends</h2>
+                <canvas id="myChart1"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>📊 Revenue Breakdown</h2>
+                <canvas id="myChart2"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>🥧 Revenue Distribution</h2>
+                <canvas id="myChart3"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>⭐ Performance Metrics</h2>
+                <canvas id="myChart4"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>🍩 Doughnut Analysis</h2>
+                <canvas id="myChart5"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>🎯 Polar Overview</h2>
+                <canvas id="myChart6"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>🔵 Bubble Comparison</h2>
+                <canvas id="myChart7"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>📍 Scatter Analysis</h2>
+                <canvas id="myChart8"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>📐 Area Coverage</h2>
+                <canvas id="myChart9"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>🔀 Mixed Metrics</h2>
+                <canvas id="myChart10"></canvas>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const ctx1 = document.getElementById('myChart1');
+        const ctx2 = document.getElementById('myChart2');
+        const ctx3 = document.getElementById('myChart3');
+        const ctx4 = document.getElementById('myChart4');
+        const ctx5 = document.getElementById('myChart5');
+        const ctx6 = document.getElementById('myChart6');
+        const ctx7 = document.getElementById('myChart7');
+        const ctx8 = document.getElementById('myChart8');
+        const ctx9 = document.getElementById('myChart9');
+        const ctx10 = document.getElementById('myChart10');
+
+
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+        const revenue = [50000, 60000, 55000, 70000, 75000, 80000];
+        const expenses = [30000, 35000, 32000, 40000, 42000, 45000];
+        const profit = [20000, 25000, 23000, 30000, 33000, 35000];
+
+        // Line Chart - Revenue Trends
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Revenue',
+                    data: revenue,
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#667eea',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2
+                }, {
+                    label: 'Expenses',
+                    data: expenses,
+                    borderColor: '#f74c6a',
+                    backgroundColor: 'rgba(247, 76, 106, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#f74c6a'
+                }, {
+                    label: 'Profit',
+                    data: profit,
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#4CAF50'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12, weight: 'bold' },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+
+        // Bar Chart - Revenue Breakdown
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Revenue',
+                    data: revenue,
+                    backgroundColor: '#667eea',
+                    borderRadius: 8,
+                    borderWidth: 0
+                }, {
+                    label: 'Expenses',
+                    data: expenses,
+                    backgroundColor: '#f74c6a',
+                    borderRadius: 8,
+                    borderWidth: 0
+                }, {
+                    label: 'Profit',
+                    data: profit,
+                    backgroundColor: '#4CAF50',
+                    borderRadius: 8,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12, weight: 'bold' },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+
+        // Pie Chart - Revenue Distribution
+        new Chart(ctx3, {
+            type: 'pie',
+            data: {
+                labels: ['Revenue', 'Expenses', 'Profit'],
+                datasets: [{
+                    data: [revenue.reduce((a, b) => a + b), expenses.reduce((a, b) => a + b), profit.reduce((a, b) => a + b)],
+                    backgroundColor: ['#667eea', '#f74c6a', '#4CAF50'],
+                    borderColor: '#fff',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12, weight: 'bold' },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+
+        // Radar Chart
+        new Chart(ctx4, {
+            type: 'radar',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Revenue',
+                    data: revenue,
+                    backgroundColor: 'rgba(102, 126, 234, 0.25)',
+                    borderColor: '#667eea',
+                    borderWidth: 2
+                }, {
+                    label: 'Expenses',
+                    data: expenses,
+                    backgroundColor: 'rgba(247, 76, 106, 0.25)',
+                    borderColor: '#f74c6a',
+                    borderWidth: 2
+                }, {
+                    label: 'Profit',
+                    data: profit,
+                    backgroundColor: 'rgba(76, 175, 80, 0.25)',
+                    borderColor: '#4CAF50',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12, weight: 'bold' },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+
+        // Doughnut Chart
+        new Chart(ctx5, {
+            type: 'doughnut',
+            data: {
+                labels: ['Revenue', 'Expenses', 'Profit'],
+                datasets: [{
+                    data: [revenue.reduce((a, b) => a + b), expenses.reduce((a, b) => a + b), profit.reduce((a, b) => a + b)],
+                    backgroundColor: ['#667eea', '#f74c6a', '#4CAF50'],
+                    borderColor: '#fff',
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12, weight: 'bold' },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+
+        // Polar Area Chart
+        new Chart(ctx6, {
+            type: 'polarArea',
+            data: {
+                labels: ['Revenue', 'Expenses', 'Profit'],
+                datasets: [{
+                    data: [revenue.reduce((a, b) => a + b), expenses.reduce((a, b) => a + b), profit.reduce((a, b) => a + b)],
+                    backgroundColor: ['#667eea', '#f74c6a', '#4CAF50'],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12, weight: 'bold' },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+
+        // Bubble Chart
+        new Chart(ctx7, {
+            type: 'bubble',
+            data: {
+                datasets: [{
+                    label: 'Revenue',
+                    data: revenue.map((rev, index) => ({ x: index + 1, y: rev, r: rev / 15000 })),
+                    backgroundColor: 'rgba(102, 126, 234, 0.6)',
+                    borderColor: '#667eea',
+                    borderWidth: 2
+                }, {
+                    label: 'Expenses',
+                    data: expenses.map((exp, index) => ({ x: index + 1, y: exp, r: exp / 15000 })),
+                    backgroundColor: 'rgba(247, 76, 106, 0.6)',
+                    borderColor: '#f74c6a',
+                    borderWidth: 2
+                }, {
+                    label: 'Profit',
+                    data: profit.map((prof, index) => ({ x: index + 1, y: prof, r: prof / 15000 })),
+                    backgroundColor: 'rgba(76, 175, 80, 0.6)',
+                    borderColor: '#4CAF50',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12, weight: 'bold' },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+
+        // Scatter Chart
+        new Chart(ctx8, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Revenue',
+                    data: revenue.map((rev, index) => ({ x: index + 1, y: rev })),
+                    backgroundColor: '#667eea',
+                    pointRadius: 6,
+                    borderColor: '#667eea',
+                    borderWidth: 2
+                }, {
+                    label: 'Expenses',
+                    data: expenses.map((exp, index) => ({ x: index + 1, y: exp })),
+                    backgroundColor: '#f74c6a',
+                    pointRadius: 6,
+                    borderColor: '#f74c6a',
+                    borderWidth: 2
+                }, {
+                    label: 'Profit',
+                    data: profit.map((prof, index) => ({ x: index + 1, y: prof })),
+                    backgroundColor: '#4CAF50',
+                    pointRadius: 6,
+                    borderColor: '#4CAF50',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12, weight: 'bold' },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+
+        // Area Chart
+        new Chart(ctx9, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Revenue',
+                    data: revenue,
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.3)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 2
+                }, {
+                    label: 'Expenses',
+                    data: expenses,
+                    borderColor: '#f74c6a',
+                    backgroundColor: 'rgba(247, 76, 106, 0.3)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 2
+                }, {
+                    label: 'Profit',
+                    data: profit,
+                    borderColor: '#4CAF50',
+                    backgroundColor: 'rgba(76, 175, 80, 0.3)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12, weight: 'bold' },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+
+        // Mixed Chart
+        new Chart(ctx10, {
+            type: 'bar',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Revenue',
+                    data: revenue,
+                    backgroundColor: '#667eea',
+                    borderRadius: 8,
+                    type: 'bar',
+                    borderWidth: 0
+                }, {
+                    label: 'Expenses',
+                    data: expenses,
+                    borderColor: '#f74c6a',
+                    backgroundColor: 'rgba(247, 76, 106, 0.2)',
+                    fill: true,
+                    type: 'line',
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#f74c6a'
+                }, {
+                    label: 'Profit',
+                    data: profit,
+                    borderColor: '#4CAF50',
+                    type: 'line',
+                    tension: 0.4,
+                    fill: false,
+                    borderWidth: 3,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#4CAF50'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            font: { size: 12, weight: 'bold' },
+                            padding: 15
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
